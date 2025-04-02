@@ -34,7 +34,7 @@ func New(ctx context.Context, env *envConfig.EnvConfig, kmsClient *kms.KeyManage
 		return atr, nil
 	default:
 		if env.KMSKey == "" {
-			return nil, fmt.Errorf("failed to process env var: %q", env.KMSKey)
+			return nil, fmt.Errorf("failed to process KMS_KEY env var: %q", env.KMSKey)
 		}
 
 		signer, err := gcpkms.New(ctx, kmsClient, env.KMSKey)
